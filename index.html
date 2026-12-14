@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CSE-2321 Final – Common Questions</title>
+<style>
+:root{--b:#1d4ed8;--bg:#f6f8fb;--t:#1f2937;--g:#15803d;--o:#ea580c}
+*{box-sizing:border-box}
+body{font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--t);margin:0;line-height:1.5}
+header{background:var(--b);color:#fff;padding:12px 18px;position:sticky;top:0;z-index:5}
+header h1{margin:0 0 6px;font-size:19px}
+.bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.bar button,.bar input{padding:6px 10px;border-radius:6px;border:0;font-size:14px}
+.bar button{background:#fff;color:var(--b);cursor:pointer;font-weight:600}
+.bar button.on{background:#fbbf24;color:#000}
+main{max-width:980px;margin:0 auto;padding:12px}
+.note{background:#fff7ed;border-left:4px solid var(--o);padding:8px 12px;margin:10px 0;border-radius:4px;font-size:14px}
+details.topic{background:#fff;border-radius:10px;margin:10px 0;box-shadow:0 1px 3px #0003}
+details.topic>summary{cursor:pointer;padding:12px 14px;font-weight:700;font-size:17px}
+.chip{font-size:11px;font-weight:600;padding:2px 7px;border-radius:99px;background:#e0e7ff;color:#3730a3;margin-left:4px;white-space:nowrap}
+.star{background:#fef3c7;color:#92400e}
+.body{padding:0 14px 12px}
+.q{border-top:1px dashed #cbd5e1;padding:8px 0}
+.tag{font-weight:700;color:var(--b)}
+pre{background:#0f172a;color:#e2e8f0;padding:10px;border-radius:8px;overflow:auto;font-size:13px;margin:6px 0}
+table{border-collapse:collapse;margin:6px 0;font-size:14px}
+td,th{border:1px solid #cbd5e1;padding:3px 8px;text-align:center}
+th{background:#e2e8f0}
+.ans{color:var(--g);font-weight:700}
+.hide{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>CSE-2321 Data Structures – Final Prep (Z=1, XX=71, N=16)</h1>
+  <div class="bar">
+    <button class="on" data-min="0">All topics</button>
+    <button data-min="3">3+ exams</button>
+    <button data-min="4">⭐ Most common (4/4)</button>
+    <input id="s" placeholder="Search (stack, heap, hash...)">
+    <button id="open">Expand all</button>
+    <button id="close">Collapse all</button>
+  </div>
+</header>
+<main>
+<div class="note"><b>Tags:</b> E1 = Spring 2026, E2 = Autumn 2025, E3 = Spring 2025, E4 = Autumn 2024. Example: <b>E3-1a</b> = Exam 3, question 1a. Topics are sorted by how often they appear. "OR" questions are marked.</div>
+
+<!-- ================= FREQ 4 ================= -->
+
+<details class="topic" data-freq="4"><summary>⭐ 1. Stack: PUSH/POP trace <span class="chip star">4/4 exams</span><span class="chip">E1-1a</span><span class="chip">E2-1b</span><span class="chip">E3-1a</span><span class="chip">E4-1a</span></summary><div class="body">
+<div class="q"><b>Method:</b> PUSH: TOP=TOP+1, STACK[TOP]=ITEM (Overflow if TOP=MAX). POP: ITEM=STACK[TOP], TOP=TOP−1 (Underflow if TOP=0). Printing by popping gives the <b>top first</b>. Stack = LIFO, one open end (TOP). Applications: expression evaluation/conversion, recursion, undo, backtracking, bracket matching.</div>
+<div class="q"><span class="tag">E1-1a</span> max 6, TOP=0
+<table><tr><th>Step</th><th>Op</th><th>Stack (bottom→top)</th><th>TOP</th></tr>
+<tr><td>1</td><td>PUSH 30</td><td>30</td><td>1</td></tr>
+<tr><td>2</td><td>PUSH 60</td><td>30,60</td><td>2</td></tr>
+<tr><td>3</td><td>POP → VAL1=60</td><td>30</td><td>1</td></tr>
+<tr><td>4</td><td>PUSH 60+1=61</td><td>30,61</td><td>2</td></tr>
+<tr><td>5</td><td>PUSH 90</td><td>30,61,90</td><td>3</td></tr>
+<tr><td>6</td><td>POP → VAL2=90</td><td>30,61</td><td>2</td></tr></table>
+<span class="ans">Final TOP = 2, stack = 30, 61.</span></div>
+<div class="q"><span class="tag">E2-1b</span> STACK=5,2,3 (TOP=3). POP(A)=3, POP(B)=2 → stack [5]. PUSH(B+N), PUSH(N), PUSH(A+B)=5.<br>
+With N=16: stack 5,18,16,5 → <span class="ans">prints 5, 16, 18, 5</span>.<br>
+(If the "N=8" in the question is the value of N: 5,10,8,5 → prints 5, 8, 10, 5.)</div>
+<div class="q"><span class="tag">E3-1a</span> size 6, STACK=227,123,171,583 (N=171). POP A=583, B=171, C=123 → [227]. PUSH A+140=723, 190, B+C=294, A+B=754, A+N=754 → stack full (6). PUSH C+N=294 → <b>OVERFLOW</b>.<br>
+<span class="ans">Prints 754, 754, 294, 190, 723, 227.</span><br>
+<b>OR:</b> size 5: PUSH 11, 7; POP (7); PUSH 9, 4, 2 → [11,9,4,2]. <span class="ans">Popped: 2, 4, 9, 11.</span></div>
+<div class="q"><span class="tag">E4-1a</span> A=15, B=17. Pushes: 15, 5, 14 (B−3), 10, 255 (A*B), 9. <span class="ans">Prints 9, 255, 10, 14, 5, 15.</span></div>
+<div class="q"><span class="tag">E4-1b</span> Reverse a stack (using a queue):
+<pre>while stack not empty: enqueue(Q, pop(S))
+while Q not empty:     push(S, dequeue(Q))     // O(n)</pre>
+Recursive: reverse(S){ if(!empty){x=pop(S); reverse(S); insertBottom(S,x);} }</div>
+</div></details>
+
+<details class="topic" data-freq="4"><summary>⭐ 2. Infix → Postfix <span class="chip star">4/4 exams</span><span class="chip">E1-1b</span><span class="chip">E2-1c OR</span><span class="chip">E3-1c</span><span class="chip">E4-1d</span></summary><div class="body">
+<div class="q"><b>Rules:</b> operand → output. "(" → push. ")" → pop to output until "(". Operator → pop while top has higher or equal precedence (for ^, which is right-associative, pop only if strictly higher), then push. At the end, pop everything. Precedence: ^ &gt; * / &gt; + −.</div>
+<div class="q"><span class="tag">E1-1b</span> ((M+N)*(O−P)) ^ (Q/R) → <span class="ans">M N + O P − * Q R / ^</span></div>
+<div class="q"><span class="tag">E2-1c OR</span> A*(B+D)/E−F*(G+H/K) → <span class="ans">A B D + * E / F G H K / + * −</span></div>
+<div class="q"><span class="tag">E3-1c</span> K + L − M*N + (O^P)*W/U/V*T + Q → <span class="ans">K L + M N * − O P ^ W * U / V / T * + Q +</span></div>
+<div class="q"><span class="tag">E4-1d</span> ((A+B)/D) ^ ((E−F)*G) → <span class="ans">A B + D / E F − G * ^</span></div>
+</div></details>
+
+<details class="topic" data-freq="4"><summary>⭐ 3. Queue &amp; Circular Queue <span class="chip star">4/4 exams</span><span class="chip">E1-2a,2b,2d</span><span class="chip">E2-2a,2b</span><span class="chip">E3-2a</span><span class="chip">E4-2b</span></summary><div class="body">
+<div class="q"><b>Queue</b> = FIFO: insert at REAR, delete at FRONT. <b>Limitation</b> of a linear array queue: freed front slots are never reused, so overflow can happen while space remains, and the size is fixed. <b>Solutions:</b> circular queue (wrap-around), linked queue (dynamic).<br>
+<b>Circular queue</b> = array treated as a ring: after position N, REAR/FRONT wraps to 1.</div>
+<div class="q"><b>Element count (1-indexed, size N):</b><br>
+REAR ≥ FRONT → <b>REAR − FRONT + 1</b><br>
+REAR &lt; FRONT → <b>N − FRONT + REAR + 1</b></div>
+<div class="q"><span class="tag">E1-2a</span> N=12: (FRONT 4, REAR 9) → <span class="ans">6</span>; (FRONT 10, REAR 2) → 12−10+2+1 = <span class="ans">5</span>.<br>
+<span class="tag">E4-2b</span> N=15: (5,10) → <span class="ans">6</span>; (12,3) → 15−12+3+1 = <span class="ans">7</span>; (6,6) → <span class="ans">1</span>.</div>
+<div class="q"><span class="tag">E2-2b</span> N=5, FRONT=2, REAR=4, queue _,A,B,C,_
+<table><tr><th>Step</th><th>Queue (1..5)</th><th>FRONT</th><th>REAR</th></tr>
+<tr><td>Add P</td><td>_ A B C P</td><td>2</td><td>5</td></tr>
+<tr><td>Delete 2 (A,B)</td><td>_ _ _ C P</td><td>4</td><td>5</td></tr>
+<tr><td>Add M,N,O</td><td>M N O C P</td><td>4</td><td>3</td></tr>
+<tr><td>Delete 3 (C,P,M)</td><td>_ N O _ _</td><td>2</td><td>3</td></tr></table></div>
+<div class="q"><span class="tag">E1-2b, E3-2a</span> Procedures
+<pre>INSERT(ITEM):
+1. if (FRONT=1 and REAR=N) or FRONT=REAR+1 → Overflow, exit
+2. if FRONT=0        → FRONT=REAR=1
+   else if REAR=N    → REAR=1
+   else                 REAR=REAR+1
+3. QUEUE[REAR]=ITEM
+
+DELETE:
+1. if FRONT=0 → Underflow, exit
+2. ITEM=QUEUE[FRONT]
+3. if FRONT=REAR   → FRONT=REAR=0
+   else if FRONT=N → FRONT=1
+   else               FRONT=FRONT+1</pre>
+<span class="ans">Both operations: O(1) time.</span></div>
+<div class="q"><span class="tag">E1-2d</span> Linear array enqueue:
+<pre>enqueue(Q,x):
+  if rear == MAX-1: Overflow; return
+  if front == -1: front = 0
+  rear = rear + 1;  Q[rear] = x</pre>
+<span class="ans">O(1)</span></div>
+</div></details>
+
+<details class="topic" data-freq="4"><summary>⭐ 4. Recursion <span class="chip star">4/4 exams</span><span class="chip">E1-2c</span><span class="chip">E2-2c,2d</span><span class="chip">E3-2c,2d</span><span class="chip">E4-2a,2c</span></summary><div class="body">
+<div class="q"><span class="tag">E1-2c</span> sum(A,n) = 0 if n=0, else A[n−1] + sum(A,n−1). For {4,7,2,9,5}: sum(5)=5+sum(4)=5+9+sum(3)=… down to sum(0)=0. Unwinding: 4 → 11 → 13 → 22 → 27. <span class="ans">Sum = 27</span>.<br>
+<b>OR</b> collatz_steps(7): 7,22,11,34,17,52,26,13,40,20,10,5,16,8,4,2,1 (17 values, each call adds 1, base returns 1) → <span class="ans">17</span>.</div>
+<div class="q"><span class="tag">E2-2c</span> T(n)=n·T(n−1), T(0)=1 is the <b>factorial</b>. <span class="ans">T(4)=24</span>.<br>
+<b>OR</b> F(8)=F(4)+1=F(2)+2=F(1)+3=F(0)+4 = <span class="ans">4</span> (⌊log₂8⌋+1).</div>
+<div class="q"><span class="tag">E2-2d</span> A(25) prints n%2 then recurses on n/2: 25→1, 12→0, 6→0, 3→1, 1→1. <span class="ans">Output 10011</span> (binary of 25 = 11001, printed reversed).</div>
+<div class="q"><span class="tag">E3-2c</span> F(n)=2n for n≤3 else F(n−1)+F(n−2). Base case: n≤3. F(2)=<span class="ans">4</span>. F(3)=6, F(4)=10, F(5)=<span class="ans">16</span>. Type: binary (tree) recursion, exponential.</div>
+<div class="q"><span class="tag">E3-2d</span> Ackermann: A(0,n)=n+1; A(m,0)=A(m−1,1); A(m,n)=A(m−1,A(m,n−1)).<br>
+A(2,2)=A(1,A(2,1)). A(2,1)=A(1,A(2,0))=A(1,A(1,1))=A(1,3)=5 (A(1,n)=n+2). So A(2,2)=A(1,5)=<span class="ans">7</span>.</div>
+<div class="q"><span class="tag">E4-2a</span> fact(5)→fact(4)→fact(3)→fact(2)→fact(1)=1 (stack grows to 5 frames). Unwinding: 2, 6, 24, <span class="ans">120</span>.</div>
+<div class="q"><span class="tag">E4-2c</span> G(N)=3Z=3 if N&lt;5, else 2G(N−3)+1. Base criterion: N&lt;5.<br>
+G(2)=<span class="ans">3</span>. G(5)=7, G(8)=<span class="ans">15</span>.<br>
+G(24): G(3)=3, G(6)=7, G(9)=15, G(12)=31, G(15)=63, G(18)=127, G(21)=255, G(24)=<span class="ans">511</span>.<br>
+<b>OR</b> Fibonacci F(n)=F(n−1)+F(n−2), F(0)=0, F(1)=1: 0,1,1,2,3,5,8,13,21,34,55,89,144 → <span class="ans">F(12)=144</span>.</div>
+</div></details>
+
+<details class="topic" data-freq="4"><summary>⭐ 5. Sorting traces (Radix / Selection / Insertion / Merge) <span class="chip star">4/4 exams</span><span class="chip">E1-3a</span><span class="chip">E2-3a,3b</span><span class="chip">E3-3a</span><span class="chip">E4-3a</span></summary><div class="body">
+<div class="q"><span class="tag">E1-3a</span> Radix sort [170,45,75,90,802,24]
+<table><tr><th>Pass</th><th>Buckets</th><th>Result</th></tr>
+<tr><td>1s</td><td>0:[170,90] 2:[802] 4:[24] 5:[45,75]</td><td>170 90 802 24 45 75</td></tr>
+<tr><td>10s</td><td>0:[802] 2:[24] 4:[45] 7:[170,75] 9:[90]</td><td>802 24 45 170 75 90</td></tr>
+<tr><td>100s</td><td>0:[24,45,75,90] 1:[170] 8:[802]</td><td class="ans">24 45 75 90 170 802</td></tr></table></div>
+<div class="q"><span class="tag">E2-3a</span> Count exchanges in selection sort of &lt;77,33,44,11,88,22,16,55&gt;
+<pre>P1: 77↔11 → 11 33 44 77 88 22 16 55
+P2: 33↔16 → 11 16 44 77 88 22 33 55
+P3: 44↔22 → 11 16 22 77 88 44 33 55
+P4: 77↔33 → 11 16 22 33 88 44 77 55
+P5: 88↔44 → 11 16 22 33 44 88 77 55
+P6: 88↔55 → 11 16 22 33 44 55 77 88
+P7: 77 already in place (no swap)</pre><span class="ans">Total exchanges = 6</span></div>
+<div class="q"><span class="tag">E2-3b</span> Insertion sort on an already sorted array: each pass does 1 comparison and 0 shifts, so n−1 comparisons → <span class="ans">O(n) best case</span> (worst O(n²), space O(1)).</div>
+<div class="q"><span class="tag">E3-3a</span> Selection sort {24,19,5,42,31,17,33}
+<pre>P1: 5 19 24 42 31 17 33
+P2: 5 17 24 42 31 19 33
+P3: 5 17 19 42 31 24 33
+P4: 5 17 19 24 31 42 33
+P5: 5 17 19 24 31 42 33   (31 in place)
+P6: 5 17 19 24 31 33 42</pre>
+<b>OR</b> Merge sort [32,71,49,68,92,45,54,105,12,88,64,39] (XX=71), bottom-up passes
+<pre>P1: [32 71][49 68][45 92][54 105][12 88][39 64]
+P2: [32 49 68 71][45 54 92 105][12 39 64 88]
+P3: [32 45 49 54 68 71 92 105][12 39 64 88]
+P4: 12 32 39 45 49 54 64 68 71 88 92 105</pre></div>
+<div class="q"><span class="tag">E4-3a</span> Insertion sort {44,33,11,55,77,90,40,60,99,22,88,66}
+<pre>P1 : 33 44 11 55 77 90 40 60 99 22 88 66
+P2 : 11 33 44 55 77 90 40 60 99 22 88 66
+P3-5: no change (55, 77, 90)
+P6 : 11 33 40 44 55 77 90 60 99 22 88 66
+P7 : 11 33 40 44 55 60 77 90 99 22 88 66
+P8 : no change (99)
+P9 : 11 22 33 40 44 55 60 77 90 99 88 66
+P10: 11 22 33 40 44 55 60 77 88 90 99 66
+P11: 11 22 33 40 44 55 60 66 77 88 90 99</pre>
+<b>OR</b> Selection sort on D,A,T,A,S,T,R,U,C,T,U,R,E,S → final <span class="ans">A A C D E R R S S T T T U U</span>.</div>
+</div></details>
+
+<details class="topic" data-freq="4"><summary>⭐ 6. BST: define, construct, insert, delete <span class="chip star">4/4 exams</span><span class="chip">E1-4a,4b</span><span class="chip">E2-4b</span><span class="chip">E3-4b</span><span class="chip">E4-4b</span></summary><div class="body">
+<div class="q"><b>BST:</b> a binary tree where for every node, all keys in the left subtree are smaller and all keys in the right subtree are larger (no duplicates). Inorder traversal gives sorted order.<br>
+<b>Construct from preorder:</b> the first key is the root. Each next key goes left if smaller, right if larger, at each node.</div>
+<div class="q"><span class="tag">E1-4a</span> Insert 55,35,70,25,40,65,80,60,38, then delete 35 (two children → replace with inorder successor 38, the min of the right subtree, then remove the old 38 leaf).
+<pre>Before delete:           After deleting 35:
+55                        55
+├─ L: 35                  ├─ L: 38
+│   ├─ L: 25              │   ├─ L: 25
+│   └─ R: 40              │   └─ R: 40
+│       └─ L: 38          └─ R: 70
+└─ R: 70                      ├─ L: 65
+    ├─ L: 65                  │   └─ L: 60
+    │   └─ L: 60              └─ R: 80
+    └─ R: 80</pre>
+<b>OR</b> Preorder A,B,D,E,C,F,G,H + Inorder D,B,E,A,F,C,G,H. Preorder's first item is the root (A). In inorder, A splits left {D,B,E} and right {F,C,G,H}. Repeat recursively.
+<pre>A
+├─ L: B (L: D, R: E)
+└─ R: C (L: F, R: G → R: H)</pre></div>
+<div class="q"><span class="tag">E2-4b</span> Preorder 35,15,5,25,65,55,85:
+<pre>        35
+      /    \
+    15      65
+   /  \    /  \
+  5   25  55   85</pre>
+<span class="tag">E3-4b</span> Preorder 40,20,10,30,70,60,90:
+<pre>        40
+      /    \
+    20      70
+   /  \    /  \
+  10  30  60   90</pre>
+<span class="tag">E4-4b</span> Preorder 30,20,10,15,25,23,39,35,171:
+<pre>30
+├─ L: 20
+│   ├─ L: 10
+│   │   └─ R: 15
+│   └─ R: 25
+│       └─ L: 23
+└─ R: 39
+    ├─ L: 35
+    └─ R: 171</pre></div>
+<div class="q"><b>3 deletion cases:</b><br>
+1. <b>Leaf:</b> just remove it.<br>
+2. <b>One child:</b> replace the node with its child.<br>
+3. <b>Two children:</b> copy the inorder successor (min of right subtree) or predecessor (max of left subtree) into the node, then delete that successor node (it is case 1 or 2).</div>
+<div class="q"><span class="tag">E1-4b</span> Search discards one whole subtree per comparison. For a balanced or random tree the height is ≈ log n, so the average search is <b>O(log n)</b>. The worst case is <b>O(n)</b> when the tree degenerates into a chain, which happens if keys are inserted in sorted or reverse-sorted order (height = n).</div>
+</div></details>
+
+<details class="topic" data-freq="4"><summary>⭐ 7. Binary tree, Expression tree, Traversals <span class="chip star">4/4 exams</span><span class="chip">E1-4a OR</span><span class="chip">E2-4a</span><span class="chip">E3-4a</span><span class="chip">E4-4a</span></summary><div class="body">
+<div class="q"><b>Binary tree:</b> every node has at most 2 children. <b>Complete binary tree:</b> all levels full except possibly the last, which is filled left to right. <b>Heap:</b> a complete binary tree with the heap-order property (max-heap: parent ≥ children; min-heap: parent ≤ children).<br>
+<span class="tag">E2-4a</span> Complete but not a heap: 10 with children 30,20 and 30's children 5,40 (no ordering). Max-heap: 50 with children 30,20 and 30's children 10,5.</div>
+<div class="q"><b>Traversals:</b> Preorder = Root,L,R. Inorder = L,Root,R. Postorder = L,R,Root.</div>
+<div class="q"><span class="tag">E3-4a</span> ((P+Q)*(R−S)) − (T/U+V)
+<pre>−
+├─ L: *
+│   ├─ L: + (P, Q)
+│   └─ R: − (R, S)
+└─ R: +
+    ├─ L: / (T, U)
+    └─ R: V</pre>
+Preorder: <span class="ans">− * + P Q − R S + / T U V</span><br>
+Inorder: <span class="ans">((P+Q)*(R−S))−((T/U)+V)</span> (P + Q * R − S − T / U + V without brackets)<br>
+Postorder: <span class="ans">P Q + R S − * T U / V + −</span></div>
+<div class="q"><span class="tag">E4-4a</span> (A + B*C) + ((D/E − F) * G)
+<pre>+
+├─ L: +
+│   ├─ L: A
+│   └─ R: * (B, C)
+└─ R: *
+    ├─ L: −
+    │   ├─ L: / (D, E)
+    │   └─ R: F
+    └─ R: G</pre>
+Preorder: <span class="ans">+ + A * B C * − / D E F G</span><br>
+Postorder: <span class="ans">A B C * + D E / F − G * +</span><br>
+Inorder: <span class="ans">A + B * C + D / E − F * G</span></div>
+</div></details>
+
+<details class="topic" data-freq="4"><summary>⭐ 8. Heap build &amp; Top-K problem <span class="chip star">4/4 exams</span><span class="chip">E1-4c,4d</span><span class="chip">E2-4c,4d</span><span class="chip">E3-4c,4d</span><span class="chip">E4-4c</span></summary><div class="body">
+<div class="q"><b>Max-heap:</b> a complete binary tree where every parent ≥ its children (root = max). Array: children of i are 2i and 2i+1 (1-indexed).<br>
+<b>Build by successive insertion:</b> add at the end, then swap up while it is larger than its parent.<br>
+<b>Floyd's method:</b> heapify (sift down) from the last internal node n/2 down to 1. Both give valid heaps, but they can differ. Use the one your teacher taught (most likely insertion).</div>
+<div class="q"><span class="tag">E1-4c</span> [90,70,80,40,60,10,50] (already a heap)
+<pre>        90
+      /    \
+    70      80
+   /  \    /  \
+  40  60  10  50</pre></div>
+<div class="q"><span class="tag">E2-4c</span> [44,30,50,22,60,55,77,55]<br>
+Insertion method: 44; 30; 50↑ → [50,30,44]; 22; 60↑↑ → [60,50,44,22,30]; 55↑ → [60,50,55,22,30,44]; 77↑↑ → [77,50,60,22,30,44,55]; 55↑↑ → <span class="ans">[77,55,60,50,30,44,55,22]</span>
+<pre>          77
+        /    \
+      55      60
+     /  \    /  \
+   50   30  44   55
+  /
+ 22</pre>
+Floyd's method result: [77,60,55,55,30,44,50,22].</div>
+<div class="q"><span class="tag">E3-4c</span> [18,12,25,7,30,42,11,9]<br>
+Insertion: 18; 12; 25↑ → [25,12,18]; 7; 30↑↑ → [30,25,18,7,12]; 42↑↑ → [42,25,30,7,12,18]; 11; 9↑ → <span class="ans">[42,25,30,9,12,18,11,7]</span>
+<pre>          42
+        /    \
+      25      30
+     /  \    /  \
+    9   12  18   11
+   /
+  7</pre>
+Floyd's method result: [42,30,25,9,12,18,11,7].</div>
+<div class="q"><span class="tag">E1-4d, E3-4d, E4-4c, E2-4d</span> Top-k of a huge set (top 5 of 5M / 500K salaries, top 10 of 1M items, k largest):<br>
+<span class="ans">Use a MIN-heap of size k.</span> Stream through the data. If the item &gt; root (the smallest of the current k), replace the root and sift down. Cost: O(n log k) time and <b>O(k) memory</b>, so the whole data never needs to be stored.<br>
+Why not the others: a max-heap or BST needs all n items (O(n) space), a BST can degrade to O(n) per op, and a sorted list/array costs O(n log n) or O(n) per insert.<br>
+(E2-4d: if everything is already in memory, a max-heap also works: build in O(n), then extract-max k times, O(k log n).)</div>
+</div></details>
+
+<!-- ================= FREQ 3 ================= -->
+
+<details class="topic" data-freq="3"><summary>9. Postfix evaluation <span class="chip">3/4 exams</span><span class="chip">E2-1c</span><span class="chip">E3-1b</span><span class="chip">E4-1c</span></summary><div class="body">
+<div class="q"><b>Method:</b> scan left to right. Push operands. For an operator, pop b then a, push (a op b).</div>
+<div class="q"><span class="tag">E2-1c</span> 3 1 + 2 ^ N 4 − 2 * + 5 − (N=16): 3+1=4; 4²=16; 16−4=12; 12*2=24; 16+24=40; 40−5 = <span class="ans">35</span></div>
+<div class="q"><span class="tag">E3-1b</span> 12 7 3 − / 2 Z 5 + * + (Z=1): 7−3=4; 12/4=3; 1+5=6; 2*6=12; 3+12 = <span class="ans">15</span></div>
+<div class="q"><span class="tag">E4-1c</span> 9 −4 + 3 ^ N 4 − 2 * + 5 − = XX = 71: 9+(−4)=5; 5³=125; (N−4)*2 = 2N−8; 125+2N−8−5 = 112+2N. Set 112+2N=71 → 2N=−41 → <span class="ans">N = −20.50</span></div>
+</div></details>
+
+<details class="topic" data-freq="3"><summary>10. Balanced brackets <span class="chip">3/4 exams</span><span class="chip">E1-1c</span><span class="chip">E3-1b OR</span><span class="chip">E4-1d OR</span></summary><div class="body">
+<div class="q"><b>Algorithm:</b> push every opening bracket. On a closing bracket, if the stack is empty or the popped bracket does not match, the string is Invalid. At the end it is Valid only if the stack is empty.
+<pre>#include &lt;stdio.h&gt;
+int main(){
+  char s[1000], st[1000]; int top=-1, ok=1;
+  scanf("%s", s);
+  for(int i=0; s[i] &amp;&amp; ok; i++){
+    char c=s[i];
+    if(c=='('||c=='['||c=='{') st[++top]=c;
+    else if(c==')'||c==']'||c=='}'){
+      if(top&lt;0){ok=0;break;}
+      char o=st[top--];
+      if((c==')'&amp;&amp;o!='(')||(c==']'&amp;&amp;o!='[')||(c=='}'&amp;&amp;o!='{')) ok=0;
+    }
+  }
+  if(top!=-1) ok=0;
+  puts(ok?"Valid":"Invalid");
+}</pre>
+<b>Note on E1-1c:</b> the printed examples look swapped. By the algorithm, <code>{(()))}</code> is <b>Invalid</b> and <code>([])</code> is <b>Valid</b>. Mention this in the exam.<br>
+<span class="tag">E3-1b trace:</span> <code>([{}])</code> → Valid. <code>{()}</code> → Valid. <code>(([])}</code> → pushes ( ( [, ] matches [, then } meets ( → mismatch → Invalid.</div>
+</div></details>
+
+<details class="topic" data-freq="3"><summary>11. Priority queue <span class="chip">3/4 exams</span><span class="chip">E1-2b OR</span><span class="chip">E2-2a OR</span><span class="chip">E3-2a OR, 2b</span></summary><div class="body">
+<div class="q"><b>Priority queue:</b> each element has a priority. The element with the highest priority is removed first (ties: FIFO).</div>
+<div class="q"><b>Comparison (E2/E3):</b>
+<table><tr><th></th><th>1-way list</th><th>Array (row per priority)</th></tr>
+<tr><td>Structure</td><td>Nodes (INFO, PRN, LINK) kept sorted by priority</td><td>2D array, FRONT[i], REAR[i] per priority row</td></tr>
+<tr><td>ADD</td><td>find position, O(n)</td><td>append to row M, O(1)</td></tr>
+<tr><td>REMOVE</td><td>first node, O(1)</td><td>scan for first non-empty row, O(m)</td></tr>
+<tr><td>Memory</td><td>dynamic (+ pointer space)</td><td>fixed, wasted space</td></tr></table>
+<b>ADD(ITEM, M) in list:</b> traverse to the first node with a priority number greater than M and insert before it (keeps FIFO among equals). <b>REMOVE:</b> delete the first node.</div>
+<div class="q"><span class="tag">E1-2b OR</span> Big-O table
+<table><tr><th>Structure</th><th>INSERT</th><th>DELETE (highest priority)</th></tr>
+<tr><td>Sorted linked list</td><td>O(n)</td><td>O(1)</td></tr>
+<tr><td>Unsorted array</td><td>O(1)</td><td>O(n) (scan; O(m) for m priority rows)</td></tr>
+<tr><td>Binary heap</td><td>O(log n)</td><td>O(log n)</td></tr></table></div>
+</div></details>
+
+<details class="topic" data-freq="3"><summary>12. Which sort is best? <span class="chip">3/4 exams</span><span class="chip">E1-3b</span><span class="chip">E3-3b</span><span class="chip">E4-3c</span></summary><div class="body">
+<div class="q"><span class="tag">E1-3b</span><br>
+(i) Nearly sorted stream → <b>Insertion sort</b>: O(n+k) for k inversions, online.<br>
+(ii) Integers in 1–100 → <b>Counting sort</b>: O(n+k), k=100, linear.<br>
+(iii) Massive data, O(n log n) worst case, O(1) extra space → <b>Heap sort</b> (merge needs O(n) space, quicksort worst case is O(n²)).</div>
+<div class="q"><span class="tag">E3-3b</span> Swap expensive: Heap vs Merge → <b>Merge sort</b> (copies, no repeated swaps; heap sort does ~n log n swaps). Selection vs Quick → <b>Selection sort</b> (at most n−1 swaps = O(n)).<br>
+<span class="tag">E4-3c</span> → <b>Selection sort</b>: max n−1 swaps. Insertion does O(n²) shifts, heap O(n log n) swaps, merge needs O(n) extra space and copying.</div>
+<div class="q"><b>Cheat table:</b>
+<table><tr><th>Sort</th><th>Best</th><th>Avg</th><th>Worst</th><th>Space</th></tr>
+<tr><td>Selection</td><td>n²</td><td>n²</td><td>n²</td><td>1</td></tr>
+<tr><td>Insertion</td><td>n</td><td>n²</td><td>n²</td><td>1</td></tr>
+<tr><td>Merge</td><td>n log n</td><td>n log n</td><td>n log n</td><td>n</td></tr>
+<tr><td>Quick</td><td>n log n</td><td>n log n</td><td>n²</td><td>log n</td></tr>
+<tr><td>Heap</td><td>n log n</td><td>n log n</td><td>n log n</td><td>1</td></tr>
+<tr><td>Radix/Counting</td><td colspan="3">O(d(n+k)) / O(n+k)</td><td>n+k</td></tr></table></div>
+</div></details>
+
+<details class="topic" data-freq="3"><summary>13. Searching <span class="chip">3/4 exams</span><span class="chip">E1-3c</span><span class="chip">E2-3c</span><span class="chip">E3-3c</span></summary><div class="body">
+<div class="q"><span class="tag">E3-3c</span> <b>Binary search</b> halves the range each step: T(n)=T(n/2)+1 → <span class="ans">O(log n)</span>. Best O(1), worst/avg ≈ log₂n + 1 comparisons, space O(1) iterative. Needs a sorted array.</div>
+<div class="q"><span class="tag">E2-3c</span> <b>Two versions of linear search:</b> (1) standard: test both <code>LOC ≤ N</code> and <code>DATA[LOC] ≠ ITEM</code> every step; (2) <b>sentinel</b>: put ITEM at DATA[N+1] and test only <code>DATA[LOC] ≠ ITEM</code>, then check whether LOC=N+1. <span class="ans">Sentinel is better</span>: about half the comparisons. Both O(n).</div>
+<div class="q"><span class="tag">E1-3c</span> Lower bound = first index with A[i] ≥ target. Upper bound = first index with A[i] &gt; target. On a match, keep searching (hi=mid for lower, lo=mid+1 for upper).<br>
+[2,4,7,7,7,12,15], target 7: lower: mid=3→hi=3; mid=1→lo=2; mid=2→hi=2 → <b>2</b>. upper: mid=3→lo=4; mid=5→hi=5; mid=4→lo=5 → <b>5</b>. So the range is <span class="ans">[2, 4]</span> (3 occurrences).<br>
+<b>OR peak element</b>: if A[mid] &lt; A[mid+1] then lo=mid+1 else hi=mid (O(log n)). On [3,7,15,18,12,8,5]: mid=3 (18&gt;12)→hi=3; mid=1→lo=2; mid=2→lo=3 → <span class="ans">peak 18 at index 3</span>.</div>
+</div></details>
+
+<details class="topic" data-freq="3"><summary>14. Hashing (Division + Linear Probing) <span class="chip">3/4 exams</span><span class="chip">E1-5c</span><span class="chip">E3-3d</span><span class="chip">E4-3b</span></summary><div class="body">
+<div class="q"><b>Method:</b> h(k)=k mod M. On collision try h+1, h+2, … (wrap around).</div>
+<div class="q"><span class="tag">E3-3d</span> M=11: 28→6, 53→9, 78→1, 91→3, 122→1 (taken)→2, 133→1,2,3 taken→4, 175→10, 211→2,3,4 taken→5
+<table><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr>
+<tr><td>–</td><td>78</td><td>122</td><td>91</td><td>133</td><td>211</td><td>28</td><td>–</td><td>–</td><td>53</td><td>175</td></tr></table></div>
+<div class="q"><span class="tag">E4-3b</span> M=11: 25→3, 42→9, 96→8, 101→2, 102→3 taken→4, 162→8,9 taken→10, 197→10 taken→0, 205→7
+<table><tr><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr>
+<tr><td>197</td><td>–</td><td>101</td><td>25</td><td>102</td><td>–</td><td>–</td><td>205</td><td>96</td><td>42</td><td>162</td></tr></table></div>
+<div class="q"><span class="tag">E1-5c</span> M=10, keys 1122, 2122, 3122, 4122, 5122 all hash to 2.
+<table><tr><th>Slot</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr><tr><td>Key</td><td>1122</td><td>2122</td><td>3122</td><td>4122</td><td>5122</td></tr></table>
+<b>Performance:</b> probes = 1+2+3+4+5 = 15 (avg 3). This is <b>primary clustering</b>, search degrades towards O(n), because mod 10 looks only at the last digit.<br>
+<b>Better:</b> use a prime table size, e.g. M=11: 1122→0, 2122→10, 3122→9, 4122→8, 5122→7, so <b>no collisions</b>, O(1). A prime modulus uses all digits. Folding is poor here (every key folds to a number ending in 3). Quadratic probing (slots 2,3,6,1,8) removes primary clustering but all keys still share one initial slot. Double hashing also works well.</div>
+</div></details>
+
+<details class="topic" data-freq="3"><summary>15. Graph representation &amp; definitions <span class="chip">3/4 exams</span><span class="chip">E2-5a,5b</span><span class="chip">E3-5a</span><span class="chip">E4-5a</span></summary><div class="body">
+<div class="q"><b>Definitions (E4-5a):</b> Directed graph: edges are ordered pairs (A→B). Strongly connected: a directed path exists between every pair of vertices (A→B→C→A). Weakly connected: connected only when edge directions are ignored (A→B←C). Self-loop: an edge (v,v).<br>
+<b>Graph vs tree (E2-5a OR):</b> a tree is a connected acyclic graph with n−1 edges and one root. A graph can have cycles, be disconnected, and have any number of edges. Uses: maps/routing, social networks, networks, scheduling.</div>
+<div class="q"><span class="tag">E2-5a</span> <b>Adjacency list:</b> for each vertex, a list of its neighbours (space O(V+E)). <b>Linked representation:</b> a vertex list (each node: vertex, NEXT, ADJ pointer to its edge list) plus edge nodes (DEST, LINK). E.g. edges A–B, A–C, B–D, C–D: A→B→C; B→A→D; C→A→D; D→B→C.</div>
+<div class="q"><span class="tag">E2-5b</span> Matrix gives undirected edges: <span class="ans">1–2, 1–4, 2–4, 2–5, 3–4, 3–5, 4–5</span> (7 edges). Degrees: 1:2, 2:3, 3:2, 4:4, 5:3. Draw 5 points and join those pairs.</div>
+<div class="q"><span class="tag">E3-5a</span> Directed graph, E={(1,2),(2,3),(3,4),(5,1),(5,6),(2,6),(1,6),(4,6),(2,4)}
+<pre>Adjacency matrix        Adjacency list
+    1 2 3 4 5 6         1 → 2, 6
+1:  0 1 0 0 0 1         2 → 3, 4, 6
+2:  0 0 1 1 0 1         3 → 4
+3:  0 0 0 1 0 0         4 → 6
+4:  0 0 0 0 0 1         5 → 1, 6
+5:  1 0 0 0 0 1         6 → (none)
+6:  0 0 0 0 0 0</pre></div>
+</div></details>
+
+<details class="topic" data-freq="3"><summary>16. BFS / DFS <span class="chip">3/4 exams</span><span class="chip">E2-5c</span><span class="chip">E3-5c</span><span class="chip">E4-5b</span></summary><div class="body">
+<div class="q"><b>BFS</b> uses a queue (level by level). <b>DFS</b> uses a stack/recursion (go deep, then backtrack). Visit neighbours in alphabetical/numeric order.</div>
+<div class="q"><span class="tag">E2-5c</span> Matrix X,Y,Z,W: X→Y,Z,W; Y→W; Z→Y,W; W→Z.<br>
+BFS from X: <span class="ans">X, Y, Z, W</span>. DFS from X: <span class="ans">X, Y, W, Z</span>.</div>
+<div class="q"><span class="tag">E3-5c</span> ID 71 is odd → start at <b>A</b>. Adjacency: A:B,C,F; B:A,C; C:A,B,G; D:E,F; E:D,F; F:A,D,E,G; G:C,F,H,J,L; H:G,I; I:H; J:G,K,L; K:J; L:G,J,M; M:L.<br>
+<b>BFS:</b> <span class="ans">A, B, C, F, G, D, E, H, J, L, I, K, M</span><br>
+BFS tree edges: A-B, A-C, A-F, C-G, F-D, F-E, G-H, G-J, G-L, H-I, J-K, L-M.<br>
+<b>DFS:</b> <span class="ans">A, B, C, G, F, D, E, H, I, J, K, L, M</span><br>
+DFS tree edges: A-B, B-C, C-G, G-F, F-D, D-E, G-H, H-I, G-J, J-K, J-L, L-M.<br>
+(If your ID were even, start at G.)</div>
+<div class="q"><span class="tag">E4-5b</span> Adjacency: A:B,C,D; B:C,G; C:D,F; D:E; E:F,J; F:G; G:H; H:J.<br>
+DFS from A: <span class="ans">A, B, C, D, E, F, G, H, J</span></div>
+</div></details>
+
+<details class="topic" data-freq="3"><summary>17. Warshall / Path matrix / Shortest path (Q matrix) <span class="chip">3/4 exams</span><span class="chip">E2-5c OR</span><span class="chip">E3-5b</span><span class="chip">E4-5c</span></summary><div class="body">
+<div class="q"><b>Warshall (path matrix):</b> for k=1..n, for each i,j: P[i][j] = P[i][j] OR (P[i][k] AND P[k][j]). <b>Q matrix (min path):</b> Qk[i,j] = MIN(Qk−1[i,j], Qk−1[i,k]+Qk−1[k,j]), with ∞ for no edge.</div>
+<div class="q"><span class="tag">E3-5b</span> From A of E3-5a (P0=A):<br>
+k=1: row 5 |= row 1 → 5: 1 1 0 0 0 1<br>
+k=2: rows 1,5 |= row 2 → 1: 0 1 1 1 0 1; 5: 1 1 1 1 0 1<br>
+k=3: no change<br>
+k=4: row 3 gains col 6 → 3: 0 0 0 1 0 1<br>
+k=5, 6: no change
+<pre>Path matrix:
+1: 0 1 1 1 0 1
+2: 0 0 1 1 0 1
+3: 0 0 0 1 0 1
+4: 0 0 0 0 0 1
+5: 1 1 1 1 0 1
+6: 0 0 0 0 0 0</pre></div>
+<div class="q"><span class="tag">E4-5c</span> Q(0) (∞ = no edge):
+<pre>1: ∞  3  8  ∞  9
+2: ∞  ∞  4  1  7
+3: ∞  ∞  ∞  5  ∞
+4: 2  ∞  ∞  ∞  6
+5: ∞  ∞  ∞  ∞  ∞</pre>
+Q(1), k=1: only row 4 has a finite entry in column 1 (Q[4,1]=2): Q[4,2]=2+3=5, Q[4,3]=2+8=10, Q[4,5]=min(6,2+9)=6.
+<pre>1: ∞  3  8  ∞  9
+2: ∞  ∞  4  1  7
+3: ∞  ∞  ∞  5  ∞
+4: 2  5  10 ∞  6
+5: ∞  ∞  ∞  ∞  ∞</pre></div>
+<div class="q"><span class="tag">E2-5c OR</span> Order X,Y,S,T. Weight matrix W (0 = no edge):
+<pre>    X  Y  S  T
+X:  7  3  0  6
+Y:  0  0  0  0
+S:  0  2  0  5
+T:  0  1  4  0</pre>
+Q0 = W with ∞ for 0. For Q1 (k=X), only row X has a finite value in column X (the loop 7), and 7+3, 7+6, 7+7 are all bigger than the existing entries, so <span class="ans">Q1 = Q0</span>.</div>
+</div></details>
+
+<!-- ================= FREQ 1 ================= -->
+
+<details class="topic" data-freq="1"><summary>18. AVL tree <span class="chip">1/4 exams</span><span class="chip">E1-5a,5b</span></summary><div class="body">
+<div class="q"><span class="tag">E1-5a</span> <b>Balance factor</b> BF = height(left) − height(right); allowed values are −1, 0, +1. At ±2 the tree is too skewed and search drifts towards O(n). A <b>rotation</b> is an O(1) local restructure that restores balance (height O(log n)) while keeping BST order.<br>
+<b>LR:</b> insertion in the right subtree of the left child → left-rotate the left child, then right-rotate the node. <b>RL:</b> mirror → right-rotate the right child, then left-rotate the node.<br>
+RL example: insert 10, 30, 20 → right-rotate 30, then left-rotate 10 → root 20, children 10 and 30.</div>
+<div class="q"><span class="tag">E1-5b</span> Insert 20,10,40,30,50 → balanced: 20(10, 40(30,50)). Insert 35 (right of 30): node 20 has BF = 1 − 3 = −2, its right child 40 is left-heavy → <b>RL case</b>.<br>
+Step 1: right-rotate at 40 (30 goes up). Step 2: left-rotate at 20 (30 becomes root).
+<pre>30
+├─ L: 20
+│   └─ L: 10
+└─ R: 40
+    ├─ L: 35
+    └─ R: 50</pre></div>
+</div></details>
+
+</main>
+<script>
+const topics=[...document.querySelectorAll('.topic')];
+let min=0;
+function apply(){
+  const s=document.getElementById('s').value.toLowerCase();
+  topics.forEach(t=>t.classList.toggle('hide',!(+t.dataset.freq>=min && t.textContent.toLowerCase().includes(s))));
+}
+document.querySelectorAll('[data-min]').forEach(b=>b.onclick=()=>{
+  min=+b.dataset.min;
+  document.querySelectorAll('[data-min]').forEach(x=>x.classList.toggle('on',x===b));
+  apply();
+});
+document.getElementById('s').oninput=apply;
+document.getElementById('open').onclick=()=>topics.forEach(t=>t.open=true);
+document.getElementById('close').onclick=()=>topics.forEach(t=>t.open=false);
+</script>
+</body>
+</html>
